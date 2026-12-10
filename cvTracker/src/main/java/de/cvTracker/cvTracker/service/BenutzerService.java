@@ -1,6 +1,10 @@
 package de.cvTracker.cvTracker.service;
 
 import de.cvTracker.cvTracker.repository.BenutzerRepository;
+
+import java.util.List;
+
+
 import org.springframework.stereotype.Service;
 import de.cvTracker.cvTracker.model.Benutzer;
 /**
@@ -28,5 +32,23 @@ public class BenutzerService {
             return benutzerRepository.save(benutzer);
         }
         else return benutzerRepository.findByEmail(email);
+    }
+    public List <Benutzer> alleBenutzer(){
+
+        return benutzerRepository.findAll();
+    }
+
+    /**
+     * Prüft, ob ein Anmeldung zulässig ist
+     * @param benutzer
+     * @return
+     */
+    public Benutzer benutzerAnmelden(Benutzer benutzer){
+        Benutzer loginBenutzer = benutzerRepository.findByEmail(benutzer.getEmail());
+        if(loginBenutzer != null && benutzer.getPassword().equals(loginBenutzer.getPassword())){
+            return loginBenutzer;
+        }
+        return null;
+        
     }
 }
